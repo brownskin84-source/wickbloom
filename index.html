@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Wickbloom — a lantern garden puzzle. Turn mirrors, bend light, and wake sleeping buds with mixed colours.">
+<title>Wickbloom — A Lantern Garden Puzzle</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Wickbloom game field"></canvas>
+
+<div id="ui">
+
+  <!-- Title -->
+  <section id="screen-title" class="screen active">
+    <div class="title-wrap">
+      <div class="eyebrow">A Lantern Garden Puzzle</div>
+      <h1 class="logo">Wick <span>Bloom</span></h1>
+      <p class="tagline">Turn the mirrors. Bend the light. Wake the night garden.</p>
+      <div class="title-actions">
+        <button id="btn-play" class="btn primary">Begin</button>
+        <button id="btn-levels-title" class="btn">Levels</button>
+        <button id="btn-howto" class="btn">How to Play</button>
+      </div>
+      <div class="title-foot"><span id="title-progress"></span></div>
+    </div>
+  </section>
+
+  <!-- Level select -->
+  <section id="screen-levels" class="screen">
+    <div class="levels-head">
+      <button id="btn-back-title" class="btn small">← Title</button>
+      <h2>Choose a Night</h2>
+      <div class="levels-stars" id="total-stars"></div>
+    </div>
+    <div id="chapters" class="chapters"></div>
+  </section>
+
+  <!-- HUD -->
+  <div id="hud" class="hud hidden">
+    <div class="hud-left">
+      <button id="btn-hud-back" class="btn icon" title="Levels (Esc)">☰</button>
+      <div class="hud-title"><span id="hud-chapter">Chapter 1 · Dusk</span><strong id="hud-name">First Light</strong></div>
+    </div>
+    <div class="hud-right">
+      <div class="stat"><span>Moves</span><strong id="hud-moves">0</strong><em>/ par <span id="hud-par">1</span></em></div>
+      <button id="btn-reset" class="btn icon" title="Reset (R)">↺</button>
+      <button id="btn-sound" class="btn icon" title="Sound (M)">♪</button>
+    </div>
+  </div>
+  <div id="hintbar" class="hintbar hidden"><span id="hint-text"></span></div>
+
+  <!-- Level complete -->
+  <div id="overlay-complete" class="overlay hidden">
+    <div class="card complete-card">
+      <div class="complete-eyebrow">Night Bloomed</div>
+      <h2 id="complete-name">First Light</h2>
+      <div id="complete-stars" class="stars-big"></div>
+      <div id="complete-line" class="complete-line"></div>
+      <div class="card-actions">
+        <button id="btn-complete-next" class="btn primary">Next Night →</button>
+        <button id="btn-complete-replay" class="btn">Replay</button>
+        <button id="btn-complete-levels" class="btn">Levels</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- How to play -->
+  <div id="overlay-howto" class="overlay hidden">
+    <div class="card howto-card">
+      <button id="btn-howto-close" class="btn icon close-x" title="Close">✕</button>
+      <h2>How to Play</h2>
+      <p class="lead">Every night, lanterns light the garden and sleeping buds wait for the right colour. Click a mirror to turn it — that is the only move you need.</p>
+      <div class="howto-grid">
+        <div class="howto-item"><div class="howto-icon ico-lantern"></div><div class="txt"><b>Lanterns</b> send a beam of light in a straight line until a wall, a mirror or a prism stops it.</div></div>
+        <div class="howto-item"><div class="howto-icon ico-mirror"></div><div class="txt"><b>Mirrors</b> turn the beam 90°. Click one to flip it between <b>/</b> and <b>\</b>.</div></div>
+        <div class="howto-item"><div class="howto-icon ico-bud"></div><div class="txt"><b>Buds</b> bloom only when the light hitting them is <b>exactly</b> their colour. Every bud must bloom to finish the night.</div></div>
+        <div class="howto-item"><div class="howto-icon ico-prism"></div><div class="txt"><b>Prisms</b> split white light, and bend each colour its own way: <b style="color:#ff8b8b">Red turns right</b>, <b style="color:#8df5ad">Green goes straight</b>, <b style="color:#8fb0ff">Blue turns left</b>.</div></div>
+      </div>
+      <div class="colour-rule">
+        <h3>Colours add up</h3>
+        <div class="mix-row">
+          <span class="chip"><i class="c-R"></i>Red</span>+<span class="chip"><i class="c-G"></i>Green</span>=<span class="chip"><i class="c-Y"></i>Yellow</span>
+          <span style="width:10px"></span>
+          <span class="chip"><i class="c-G"></i>Green</span>+<span class="chip"><i class="c-B"></i>Blue</span>=<span class="chip"><i class="c-C"></i>Cyan</span>
+        </div>
+        <div class="mix-row">
+          <span class="chip"><i class="c-R"></i>Red</span>+<span class="chip"><i class="c-B"></i>Blue</span>=<span class="chip"><i class="c-M"></i>Magenta</span>
+          <span style="width:10px"></span>
+          <span class="chip"><i class="c-R"></i>Red</span>+<span class="chip"><i class="c-G"></i>Green</span>+<span class="chip"><i class="c-B"></i>Blue</span>=<span class="chip"><i class="c-W"></i>White</span>
+        </div>
+        <div class="prism-rule">When two beams cross the same bud, their colours mix. A bud hit by extra colours will not bloom — keep each bud's light clean. <b>Fewer moves earn more stars</b>: finish within par for three.</div>
+      </div>
+      <div class="card-actions"><button id="btn-howto-ok" class="btn primary">Got it</button></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="core.js"></script>
+<script src="levels.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
